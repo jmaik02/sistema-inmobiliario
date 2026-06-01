@@ -1,0 +1,142 @@
+body{
+    background:#f5f7fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* TITULO */
+h2{
+    font-weight:700;
+    color:#0d6efd;
+}
+
+/* TARJETAS */
+.card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:all .3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+/* PROPIEDAD SELECCIONADA */
+.seleccionada{
+    border:4px solid #198754 !important;
+    box-shadow:0 0 20px rgba(25,135,84,.4);
+}
+
+/* IMAGENES */
+.card img{
+    height:220px;
+    width:100%;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+/* PRECIO */
+.precio{
+    font-size:22px;
+    font-weight:bold;
+    color:#198754;
+}
+
+/* CIUDAD */
+.badge-ciudad{
+    background:#0d6efd;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* INFORMACION */
+.info{
+    font-size:14px;
+    color:#6c757d;
+}
+
+/* BOTONES */
+.btn-primary{
+    border-radius:10px;
+}
+
+.btn-success{
+    border-radius:10px;
+}
+
+.btn-warning{
+    border-radius:10px;
+}
+
+/* FORMULARIO */
+.form-control{
+    border-radius:10px;
+}
+
+/* TOTAL */
+.alert-info{
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+}
+
+/* QR */
+.qr-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.qr-box img{
+    max-width:280px;
+    height:auto;
+}
+
+/* MENSAJES */
+.alert-success{
+    border-radius:12px;
+}
+
+.alert-danger{
+    border-radius:12px;
+}
+
+/* ANIMACION */
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card{
+    animation:aparecer .5s ease;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .card img{
+        height:180px;
+    }
+
+    .precio{
+        font-size:20px;
+    }
+
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sistema Inmobiliario Bolivia</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f5f7fa;
+font-family:'Segoe UI',sans-serif;
+}
+
+h2{
+font-weight:bold;
+color:#0d6efd;
+}
+
+/* TARJETAS */
+.card{
+transition:.3s;
+cursor:pointer;
+border:none;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.seleccionada{
+border:4px solid #198754 !important;
+}
+
+.card img{
+height:220px;
+width:100%;
+object-fit:cover;
+}
+
+.precio{
+font-size:22px;
+font-weight:bold;
+color:#198754;
+}
+
+.badge-ciudad{
+background:#0d6efd;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+}
+
+.info{
+font-size:14px;
+color:#666;
+}
+
+.qr-box{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.qr-box img{
+max-width:280px;
+height:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-4">
+
+<h2 class="text-center mb-4">
+🏠 Sistema Inmobiliario Bolivia
+</h2>
+
+<!-- FILTRO CIUDAD -->
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<select id="filtroCiudad" class="form-select">
+
+<option value="">
+🌎 Todas las ciudades
+</option>
+
+<option value="La Paz">
+La Paz
+</option>
+
+<option value="Santa Cruz">
+Santa Cruz
+</option>
+
+<option value="Cochabamba">
+Cochabamba
+</option>
+
+<option value="Oruro">
+Oruro
+</option>
+
+<option value="Potosí">
+Potosí
+</option>
+
+<option value="Tarija">
+Tarija
+</option>
+
+<option value="Beni">
+Beni
+</option>
+
+<option value="Pando">
+Pando
+</option>
+
+<option value="Chuquisaca">
+Chuquisaca
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- PROPIEDADES -->
+<div class="row" id="contenedorPropiedades"></div>
+
+<hr class="my-4">
+
+<!-- FORMULARIO -->
+<h3 class="mb-3">
+📋 Formulario de Reserva
+</h3>
+
+<form id="formulario">
+
+<div class="row">
+
+<div class="col-md-4 mb-2">
+<input
+type="text"
+id="nombre"
+class="form-control"
+placeholder="Nombre Completo"
+required>
+</div>
+
+<div class="col-md-4 mb-2">
+<input
+type="email"
+id="correo"
+class="form-control"
+placeholder="Correo Electrónico"
+required>
+</div>
+
+<div class="col-md-4 mb-2">
+<input
+type="text"
+id="celular"
+class="form-control"
+placeholder="Celular / WhatsApp"
+required>
+</div>
+
+</div>
+
+<div class="mb-3 mt-3">
+
+<label class="form-label">
+📎 Comprobante de pago
+</label>
+
+<input
+type="file"
+id="comprobante"
+class="form-control"
+accept=".jpg,.jpeg,.png,.pdf"
+required>
+
+</div>
+
+<div class="alert alert-info">
+
+<strong>💰 Total a pagar: Bs </strong>
+
+<span id="totalPagar">0</span>
+
+</div>
+
+<button
+type="button"
+id="btnQR"
+class="btn btn-primary w-100 mb-2">
+
+💳 Generar QR de Pago
+
+</button>
+
+<button
+type="button"
+id="btnEnviar"
+class="btn btn-success w-100"
+disabled>
+
+📤 Enviar Solicitud
+
+</button>
+
+</form>
+
+<!-- MENSAJES Y QR -->
+<div id="mensaje" class="mt-4"></div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
